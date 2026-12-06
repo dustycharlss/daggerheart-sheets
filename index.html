@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read-only Daggerheart character sheets for The Puddlewick Crew. Status as of 2 AM, session 1.">
+  <title>The Puddlewick Crew: Character Sheets</title>
+  <style>
+    :root {
+      --parchment: #f3e6c9;
+      --parchment-deep: #e8d5a8;
+      --card: #fbf3df;
+      --ink: #2a1b12;
+      --ink-soft: #5a4333;
+      --rule: #c4a574;
+      --rule-strong: #8a5a2b;
+      --header: #1c2a24;
+      --header-ink: #f3e6c9;
+      --gold: #b8860b;
+      --warn: #8b3a2a;
+      --ok: #2f5a38;
+      --baloney: #9a4a1a;
+      --nita: #3a6b4a;
+      --gigante: #2a5a62;
+      --shadow: 0 2px 10px rgba(42, 27, 18, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Palatino Linotype", Palatino, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at top, #f7edd4 0%, var(--parchment) 55%, #e6d2a6 100%);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; }
+
+    .site-header {
+      background: var(--header);
+      color: var(--header-ink);
+      padding: 1.15rem 1rem 0;
+      border-bottom: 4px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .site-header h1 {
+      margin: 0 auto;
+      max-width: 42rem;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .session-note {
+      display: block;
+      max-width: 42rem;
+      margin: 0.35rem auto 0.85rem;
+      text-align: center;
+      font-size: 0.85rem;
+      opacity: 0.85;
+      font-style: italic;
+    }
+
+    nav {
+      max-width: 42rem;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem;
+      padding-bottom: 0.85rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--header);
+      background: var(--parchment);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.85rem;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-weight: 600;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      background: #fff8e8;
+    }
+
+    main {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+
+    .sheet {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-top-width: 6px;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 1.15rem 1rem 1.3rem;
+      margin: 1.25rem 0 0;
+    }
+
+    #baloney { border-top-color: var(--baloney); }
+    #nita { border-top-color: var(--nita); }
+    #gigante { border-top-color: var(--gigante); }
+
+    .sheet h2 {
+      margin: 0 0 0.2rem;
+      font-size: 1.7rem;
+      line-height: 1.2;
+    }
+
+    #baloney h2 { color: var(--baloney); }
+    #nita h2 { color: var(--nita); }
+    #gigante h2 { color: var(--gigante); }
+
+    .summary {
+      margin: 0 0 1rem;
+      color: var(--ink-soft);
+      font-style: italic;
+      font-size: 0.98rem;
+    }
+
+    h3 {
+      margin: 1.15rem 0 0.45rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rule-strong);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.2rem;
+    }
+
+    .status-text {
+      margin: 0 0 0.75rem;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    @media (min-width: 520px) {
+      .metrics { grid-template-columns: repeat(4, 1fr); }
+      .site-header h1 { font-size: 1.65rem; }
+    }
+
+    .metric {
+      background: var(--parchment-deep);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      text-align: center;
+      padding: 0.55rem 0.3rem 0.45rem;
+    }
+
+    .metric .value {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .metric .label {
+      display: block;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 0.2rem;
+    }
+
+    .metric .detail {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+    }
+
+    .metric.warn .value { color: var(--warn); }
+    .metric.ok .value { color: var(--ok); }
+    .metric.hope .value { color: #6a4a08; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.98rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.35rem 0.4rem;
+      border-bottom: 1px solid #ead9b4;
+    }
+
+    th {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    td:last-child, th:last-child {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    dl.props {
+      margin: 0;
+    }
+
+    dl.props > div {
+      display: grid;
+      grid-template-columns: 8.2rem 1fr;
+      gap: 0.35rem 0.7rem;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid #ead9b4;
+    }
+
+    @media (max-width: 420px) {
+      dl.props > div {
+        grid-template-columns: 1fr;
+        gap: 0.1rem;
+      }
+    }
+
+    dt {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 650;
+      color: var(--ink-soft);
+    }
+
+    dd { margin: 0; }
+
+    .item {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #ead9b4;
+    }
+
+    .item:last-child { border-bottom: 0; }
+
+    .item .title {
+      font-weight: 700;
+    }
+
+    .item .lead {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--rule-strong);
+      margin-right: 0.4rem;
+    }
+
+    .item .meta {
+      float: right;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .item .detail {
+      display: block;
+      color: var(--ink-soft);
+      margin-top: 0.15rem;
+    }
+
+    footer {
+      max-width: 42rem;
+      margin: 1.5rem auto 0;
+      text-align: center;
+      color: var(--ink-soft);
+      font-size: 0.85rem;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <h1>The Puddlewick Crew: Character Sheets</h1>
+    <p class="session-note">Status as of 2 AM, session 1</p>
+    <nav aria-label="Characters">
+      <a href="#baloney">Baloney Cheese</a>
+      <a href="#nita">Nita Shroomwald</a>
+      <a href="#gigante">Giganté Rana</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="sheet" id="baloney">
+      <h2>Baloney Cheese</h2>
+      <p class="summary">Level 1 Simiah Slyborne Rogue (Syndicate). A rooftop-running thief from Puddlewick. Status as of 2 AM, session 1.</p>
+
+      <h3>Current status</h3>
+      <p class="status-text">Out of Hope and hiding in the bakery pigeon loft, with Big Gary the pigeon on his head.</p>
+      <div class="metrics">
+        <div class="metric warn"><span class="value">0</span><span class="label">Hope</span><span class="detail">of 6</span></div>
+        <div class="metric"><span class="value">1 / 6</span><span class="label">Stress marked</span></div>
+        <div class="metric ok"><span class="value">0 / 6</span><span class="label">HP marked</span></div>
+        <div class="metric"><span class="value">14</span><span class="label">Evasion</span></div>
+      </div>
+
+      <h3>Traits</h3>
+      <table>
+        <thead><tr><th>Trait</th><th>Modifier</th></tr></thead>
+        <tbody>
+          <tr><td>Finesse</td><td>+2</td></tr>
+          <tr><td>Agility</td><td>+1</td></tr>
+          <tr><td>Presence</td><td>+1</td></tr>
+          <tr><td>Instinct</td><td>+0</td></tr>
+          <tr><td>Knowledge</td><td>+0</td></tr>
+          <tr><td>Strength</td><td>−1</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Defense and weapons</h3>
+      <dl class="props">
+        <div><dt>Damage thresholds</dt><dd>6 minor/major, 12 major/severe</dd></div>
+        <div><dt>Proficiency</dt><dd>1</dd></div>
+        <div><dt>Armor</dt><dd>Gambeson, armor score 3, Flexible (+1 Evasion)</dd></div>
+        <div><dt>Primary</dt><dd>Dagger: Finesse, melee, d8+1 physical</dd></div>
+        <div><dt>Secondary</dt><dd>Grappler: Finesse, close, d6 physical, Hooked (a hit pulls the target into melee)</dd></div>
+        <div><dt>Spellcast trait</dt><dd>Finesse</dd></div>
+      </dl>
+
+      <h3>Features</h3>
+      <div class="item"><span class="title">Cloaked</span><span class="detail">Can become hidden in cover or shadow.</span></div>
+      <div class="item"><span class="title">Sneak Attack</span><span class="detail">Bonus damage against a foe caught off guard or next to an ally.</span></div>
+      <div class="item"><span class="title">Well-Connected (Syndicate)</span><span class="detail">Has a contact or favor waiting in almost any town.</span></div>
+      <div class="item"><span class="title">Natural Climber (Simiah)</span><span class="detail">Advantage on Agility rolls to climb and balance.</span></div>
+      <div class="item"><span class="title">Nimble (Simiah)</span><span class="detail">+1 Evasion, already included.</span></div>
+      <div class="item"><span class="title">Scoundrel (Slyborne)</span><span class="detail">Advantage to negotiate with criminals, detect lies, or find a safe place to hide.</span></div>
+
+      <h3>Domain cards</h3>
+      <div class="item"><span class="lead">Midnight</span><span class="title">Pick and Pull</span><span class="detail">Advantage to pick mundane locks, disarm traps, or steal from a target within close range.</span></div>
+      <div class="item"><span class="lead">Grace</span><span class="title">Enrapture</span><span class="detail">A spell that fixates a nearby target on you.</span></div>
+
+      <h3>Experiences</h3>
+      <div class="item"><span class="meta">+2</span><span class="title">Rooftop Runner</span><span class="detail">Costs 1 Hope to use.</span></div>
+      <div class="item"><span class="meta">+2</span><span class="title">Knows Every Fence</span><span class="detail">Costs 1 Hope to use.</span></div>
+
+      <h3>Gear</h3>
+      <div class="item"><span class="title">Grappling hook</span><span class="detail">Class item.</span></div>
+      <div class="item"><span class="title">Torch, 50 feet of rope, basic supplies</span></div>
+      <div class="item"><span class="title">A handful of gold</span></div>
+      <div class="item"><span class="title">Minor Health Potion</span><span class="detail">Unused.</span></div>
+      <div class="item"><span class="title">Big Gary</span><span class="detail">A fat pigeon who lives on his head now.</span></div>
+    </article>
+
+    <article class="sheet" id="nita">
+      <h2>Nita Shroomwald</h2>
+      <p class="summary">Level 1 Fungril Wanderborne Sorcerer (Primal Origin). A small, mossy, Firbolg-looking mushroom hermit. Status as of 2 AM, session 1.</p>
+
+      <h3>Current status</h3>
+      <p class="status-text">Out of Hope, with her disguise gone. Sergeant Brick knows a mushroom impersonated him.</p>
+      <div class="metrics">
+        <div class="metric warn"><span class="value">0</span><span class="label">Hope</span><span class="detail">of 6</span></div>
+        <div class="metric"><span class="value">1 / 6</span><span class="label">Stress marked</span></div>
+        <div class="metric ok"><span class="value">0 / 6</span><span class="label">HP marked</span></div>
+        <div class="metric"><span class="value">11</span><span class="label">Evasion</span></div>
+      </div>
+
+      <h3>Traits</h3>
+      <table>
+        <thead><tr><th>Trait</th><th>Modifier</th></tr></thead>
+        <tbody>
+          <tr><td>Instinct</td><td>+2</td></tr>
+          <tr><td>Knowledge</td><td>+1</td></tr>
+          <tr><td>Presence</td><td>+1</td></tr>
+          <tr><td>Agility</td><td>+0</td></tr>
+          <tr><td>Finesse</td><td>+0</td></tr>
+          <tr><td>Strength</td><td>−1</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Defense and weapons</h3>
+      <dl class="props">
+        <div><dt>Damage thresholds</dt><dd>6 minor/major, 12 major/severe</dd></div>
+        <div><dt>Proficiency</dt><dd>1</dd></div>
+        <div><dt>Armor</dt><dd>Gambeson, armor score 3, Flexible (+1 Evasion)</dd></div>
+        <div><dt>Weapon</dt><dd>Shortstaff: Instinct, close, d8+1 magic, one-handed</dd></div>
+        <div><dt>Spellcast trait</dt><dd>Instinct</dd></div>
+      </dl>
+
+      <h3>Features</h3>
+      <div class="item"><span class="title">Arcane Sense</span><span class="detail">Senses magic nearby.</span></div>
+      <div class="item"><span class="title">Minor Illusion</span><span class="detail">Creates small illusions.</span></div>
+      <div class="item"><span class="title">Channel Raw Power</span><span class="detail">Once per long rest, vault a domain card to gain Hope or boost a spell.</span></div>
+      <div class="item"><span class="title">Manipulate Magic (Primal Origin)</span><span class="detail">Tweak a spell: more range, +2 to the roll, double a damage die, or an extra target.</span></div>
+      <div class="item"><span class="title">Fungril Network</span><span class="detail">Instinct roll to talk with other fungril across any distance.</span></div>
+      <div class="item"><span class="title">Death Connection</span><span class="detail">Touch a recent corpse and mark a Stress to pull out one memory.</span></div>
+      <div class="item"><span class="title">Nomadic Pack (Wanderborne)</span><span class="detail">Once per session, spend a Hope to pull a useful mundane item out. Styled as a crocheted mushroom purse.</span></div>
+
+      <h3>Domain cards</h3>
+      <div class="item"><span class="lead">Arcana</span><span class="title">Unleash Chaos</span><span class="detail">Build up raw magic and hurl it at an enemy; recharges on a rest.</span></div>
+      <div class="item"><span class="lead">Midnight</span><span class="title">Uncanny Disguise</span><span class="detail">Take on the look of any humanoid, with advantage on Presence rolls to avoid scrutiny. Currently not active.</span></div>
+
+      <h3>Experiences</h3>
+      <div class="item"><span class="meta">+2</span><span class="title">Mimicry</span><span class="detail">Costs 1 Hope to use.</span></div>
+      <div class="item"><span class="meta">+2</span><span class="title">Bottomless Backpack</span><span class="detail">Costs 1 Hope to use.</span></div>
+
+      <h3>Gear</h3>
+      <div class="item"><span class="title">Whispering orb</span><span class="detail">Class item that murmurs vague advice.</span></div>
+      <div class="item"><span class="title">Crocheted mushroom purse</span><span class="detail">Her Nomadic Pack.</span></div>
+      <div class="item"><span class="title">Torch, 50 feet of rope, basic supplies</span></div>
+      <div class="item"><span class="title">A handful of gold</span></div>
+      <div class="item"><span class="title">Minor Stamina Potion</span><span class="detail">Unused.</span></div>
+    </article>
+
+    <article class="sheet" id="gigante">
+      <h2>Giganté Rana</h2>
+      <p class="summary">Level 1 Ribbet Underborne Druid (Warden of the Elements). A towering 4-foot frog, enormous for his kind. Status as of 2 AM, session 1.</p>
+
+      <h3>Current status</h3>
+      <p class="status-text">He threw up the Squawking Sapphire and caught it in a baker's oven mitt, so it's gloved and quiet. He still owes the pigeons a weekly loaf.</p>
+      <div class="metrics">
+        <div class="metric hope"><span class="value">3</span><span class="label">Hope</span><span class="detail">of 6</span></div>
+        <div class="metric"><span class="value">2 / 6</span><span class="label">Stress marked</span></div>
+        <div class="metric ok"><span class="value">0 / 6</span><span class="label">HP marked</span></div>
+        <div class="metric"><span class="value">10</span><span class="label">Evasion</span></div>
+      </div>
+
+      <h3>Traits</h3>
+      <table>
+        <thead><tr><th>Trait</th><th>Modifier</th></tr></thead>
+        <tbody>
+          <tr><td>Instinct</td><td>+2</td></tr>
+          <tr><td>Strength</td><td>+1</td></tr>
+          <tr><td>Agility</td><td>+1</td></tr>
+          <tr><td>Finesse</td><td>+0</td></tr>
+          <tr><td>Knowledge</td><td>+0</td></tr>
+          <tr><td>Presence</td><td>−1</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Defense and weapons</h3>
+      <dl class="props">
+        <div><dt>Damage thresholds</dt><dd>7 minor/major, 14 major/severe</dd></div>
+        <div><dt>Proficiency</dt><dd>1</dd></div>
+        <div><dt>Armor</dt><dd>Leather, armor score 3</dd></div>
+        <div><dt>Weapon</dt><dd>Quarterstaff: Instinct, melee, d10+3 physical, two-handed</dd></div>
+        <div><dt>Spellcast trait</dt><dd>Instinct</dd></div>
+      </dl>
+
+      <h3>Features</h3>
+      <div class="item"><span class="title">Beastform</span><span class="detail">Mark a Stress to transform into an animal form.</span></div>
+      <div class="item"><span class="title">Wildtouch</span><span class="detail">Small harmless nature effects at will.</span></div>
+      <div class="item"><span class="title">Elemental Incarnation (Warden of the Elements)</span><span class="detail">Mark a Stress to channel fire, earth, water, or air.</span></div>
+      <div class="item"><span class="title">Amphibious (Ribbet)</span><span class="detail">Breathes and moves underwater.</span></div>
+      <div class="item"><span class="title">Long Tongue (Ribbet)</span><span class="detail">Grab things within close range, or mark a Stress to lash for d12 physical damage.</span></div>
+      <div class="item"><span class="title">Low-Light Living (Underborne)</span><span class="detail">Advantage to hide, investigate, or notice details in dim light or deep shadow.</span></div>
+
+      <h3>Domain cards</h3>
+      <div class="item"><span class="lead">Sage</span><span class="title">Nature's Tongue</span><span class="detail">Talk with plants and animals.</span></div>
+      <div class="item"><span class="lead">Sage</span><span class="title">Gifted Tracker</span><span class="detail">Follow a creature's trail and learn about it.</span></div>
+
+      <h3>Experiences</h3>
+      <div class="item"><span class="meta">+2</span><span class="title">Startlingly Big Jumps</span><span class="detail">Costs 1 Hope to use.</span></div>
+      <div class="item"><span class="meta">+2</span><span class="title">Mushroom Forager</span><span class="detail">Costs 1 Hope to use.</span></div>
+
+      <h3>Gear</h3>
+      <div class="item"><span class="title">The Squawking Sapphire, wrapped in a baker's oven mitt so it stays quiet.</span></div>
+      <div class="item"><span class="title">Baker's oven mitt</span></div>
+      <div class="item"><span class="title">Small bag of rocks and bones</span><span class="detail">Class item.</span></div>
+      <div class="item"><span class="title">Torch, 50 feet of rope, basic supplies</span></div>
+      <div class="item"><span class="title">A handful of gold</span></div>
+      <div class="item"><span class="title">Minor Health Potion</span><span class="detail">Unused.</span></div>
+    </article>
+
+    <footer>
+      The Puddlewick Crew. Status as of 2 AM, session 1. Read-only character sheets.
+    </footer>
+  </main>
+</body>
+</html>

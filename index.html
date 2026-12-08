@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Read-only Daggerheart character sheets for The Puddlewick Crew. End of Gala night: champions, Brick exposed..">
+  <meta name="description" content="Read-only Daggerheart character sheets for The Puddlewick Crew. Monday after the Gala.">
   <title>The Puddlewick Crew: Character Sheets</title>
   <style>
     :root {
@@ -292,6 +292,15 @@
       background: #1c2a24;
     }
 
+    .map {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0.8rem 0 1rem;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+    }
+
     footer {
       max-width: 42rem;
       margin: 1.5rem auto 0;
@@ -305,19 +314,23 @@
 <body>
   <header class="site-header">
     <h1>The Puddlewick Crew: Character Sheets</h1>
-    <p class="session-note">End of Gala night: champions, Brick exposed.</p>
+    <p class="session-note">Monday after the Gala</p>
     <p class="session-note">GM Fear 12</p>
     <nav aria-label="Characters">
       <a href="#baloney">Baloney Cheese</a>
       <a href="#nita">Nita Shroomwald</a>
       <a href="#gigante">Giganté Rana (Jiggy)</a>
+      <a href="#log">Monday after the Gala</a>
+      <a href="#quests">Active quests</a>
+      <a href="#notice">Notice board</a>
+      <a href="#places">Places</a>
     </nav>
   </header>
 
   <main>
     <article class="sheet" id="baloney">
       <h2>Baloney Cheese</h2>
-      <p class="summary">Level 1 Simiah Slyborne Rogue (Syndicate). A rooftop-running thief from Puddlewick. End of Gala night: champions, Brick exposed..</p>
+      <p class="summary">Level 1 Simiah Slyborne Rogue (Syndicate). A rooftop-running thief from Puddlewick. Monday after the Gala.</p>
 
       <dl class="props">
         <div><dt>Height / Weight</dt><dd>3 ft 2 in, 45 lb</dd></div>
@@ -325,17 +338,17 @@
       </dl>
       <img class="portrait" src="portraits/baloney.jpg" alt="Baloney Cheese in Gala formalwear, wearing a phantom mask and a top hat with gold piping" width="864" height="1152">
       <h3>Current status</h3>
-      <p class="status-text">The crew won first place at the Grand Goose Gala with the Moon Goose (Entrant #7, 'Troupe von Hopsworth'), earning the Golden Gander Trophy (Jiggy carries it), 300 gold split 100 each, and the title 'Finest Fowl of Puddlewick' for a year. The crew's names are officially cleared and the wanted posters were withdrawn. Big Gary the pigeon rides his hat. The pink forged letter is gone; Lady Fluffington burned it. Madame Velvetine Plume has the Squawking Sapphire at the Gilded Gander Inn and has summoned the crew before midnight. The Moon Goose is perched on the fish market roof.</p>
+      <p class="status-text">Monday after the Gala. The crew is still Finest Fowl of Puddlewick, and the Golden Gander Trophy is on loan for one week to the Brag Shelf at the Tipsy Gosling. The crew's names are officially cleared and the wanted posters were withdrawn. Baloney is temporarily dyed blue for a day by a lockbox trap. Big Gary the pigeon rides his hat. The pink forged letter is gone; Lady Fluffington burned it.</p>
       <div class="metrics">
-        <div class="metric hope"><span class="value">5</span><span class="label">Hope</span><span class="detail">of 6</span></div>
-        <div class="metric ok"><span class="value">0 / 6</span><span class="label">Stress marked</span></div>
+        <div class="metric hope"><span class="value">6</span><span class="label">Hope</span><span class="detail">of 6</span></div>
+        <div class="metric ok"><span class="value">1 / 6</span><span class="label">Stress marked</span></div>
         <div class="metric ok"><span class="value">0 / 6</span><span class="label">HP marked</span></div>
         <div class="metric"><span class="value">14</span><span class="label">Evasion</span></div>
       </div>
 
       <h3>Awards</h3>
       <div class="item"><span class="title">First place, Grand Goose Gala</span><span class="detail">Entrant #7, Troupe von Hopsworth, with the Moon Goose.</span></div>
-      <div class="item"><span class="title">Golden Gander Trophy</span><span class="detail">Carried by Jiggy.</span></div>
+      <div class="item"><span class="title">Golden Gander Trophy</span><span class="detail">On loan for one week to the Brag Shelf at the Tipsy Gosling.</span></div>
       <div class="item"><span class="title">300 gold</span><span class="detail">Split 100 each, already included in gold totals.</span></div>
       <div class="item"><span class="title">Finest Fowl of Puddlewick</span><span class="detail">Title for a year.</span></div>
       <div class="item"><span class="title">Names cleared</span><span class="detail">The wanted posters were withdrawn.</span></div>
@@ -382,7 +395,7 @@
       <h3>Gear</h3>
       <div class="item"><span class="title">Upgraded grappling hook</span><span class="detail">Spring reel and quick-release. Once per scene, freeing or re-throwing costs no action. Class item.</span></div>
       <div class="item"><span class="title">Torch, 50 feet of rope, basic supplies</span></div>
-      <div class="item"><span class="title">171 gold</span><span class="detail">Includes 100 gold from the Gala prize, split from 300.</span></div>
+      <div class="item"><span class="title">150 gold</span></div>
       <div class="item"><span class="title">Minor Health Potion</span><span class="detail">Unused.</span></div>
       <div class="item"><span class="title">Big Gary</span><span class="detail">A fat pigeon who rides his hat, with a tiny red bow tie, a top hat, and a domino mask.</span></div>
       <div class="item"><span class="title">Half a sack of Snoozy Powder</span></div>
@@ -391,19 +404,27 @@
     
       <h3>Allies and notes</h3>
       <div class="item"><span class="title">Miss Quillby Inkwhistle</span><span class="detail">Ally and witness.</span></div>
-      <div class="item"><span class="title">Acting Sergeant Mudge</span></div>
+      <div class="item"><span class="title">Acting Sergeant Mudge</span><span class="detail">Ally. Keeps the notice board at the Market Square watchhouse.</span></div>
       <div class="item"><span class="title">Ruffleton</span><span class="detail">Ally. Lady Fluffington owes him about 200 gold.</span></div>
       <div class="item"><span class="title">Gus and Pip</span><span class="detail">Safe at the shack under the fish market.</span></div>
       <div class="item"><span class="title">Mayor Pemberton Puddle</span></div>
-      <div class="item"><span class="title">Sergeant Brick</span><span class="detail">Disgraced, fled toward the canal wearing Lady Fluffington's clockwork tracker beetle, vowing revenge.</span></div>
+      <div class="item"><span class="title">Sergeant Brick</span><span class="detail">Disgraced, fled toward the canal wearing Lady Fluffington's clockwork tracker beetle, vowing revenge. WANTED ALIVE ONLY, 50 gold for information, by order of Mayor Puddle.</span></div>
       <div class="item"><span class="title">Lady Fluffington</span><span class="detail">Under house arrest at Fluffington Manor. She knows Big Gary is the crew's pigeon.</span></div>
-      <div class="item"><span class="title">Madame Velvetine Plume</span><span class="detail">Has the Squawking Sapphire at the Gilded Gander Inn and has summoned the crew before midnight.</span></div>
-      <div class="item"><span class="title">The Moon Goose</span><span class="detail">Perched on the fish market roof.</span></div>
+      <div class="item"><span class="title">Madame Velvetine Plume</span><span class="detail">Has the Squawking Sapphire at the Gilded Gander Inn. The sapphire summons was missed, and she's still expecting the crew.</span></div>
+      <div class="item"><span class="title">The Moon Goose</span><span class="detail">Perched on the fish market roof. Hates the Velvet Hook ("Hook-men").</span></div>
+      <div class="item"><span class="title">Chef Gaston</span><span class="detail">Grudgingly fond of the crew, but vows to cook any pigeon, and he suspects Big Gary.</span></div>
+      <div class="item"><span class="title">Bertha Crumbsworth</span><span class="detail">Devoted to the crew.</span></div>
+      <div class="item"><span class="title">Sir Reginald Bandit-Mask and the raccoons</span><span class="detail">Allies. They guard Bertha's wagon in exchange for crusts left at the Haybottom milestone.</span></div>
+      <div class="item"><span class="title">Mabel "Mum" Wetherbee</span><span class="detail">Fiercely fond. Owner of the Tipsy Gosling.</span></div>
+      <div class="item"><span class="title">Lockkeeper Wendell</span><span class="detail">Hopeful, and the crew's employer on the canal job.</span></div>
+      <div class="item"><span class="title">Dot and Dulcie</span><span class="detail">Miffed with Nita. They wrote the original verse of "The Ballad of the Finest Fowl".</span></div>
+      <div class="item"><span class="title">The hooded stranger</span><span class="detail">Threat. Fled Room 3 through the trapdoor after paying in Saltbill silver. A messenger gull escaped, so the stranger knows the room was searched.</span></div>
+      <div class="item"><span class="title">The Velvet Hook</span><span class="detail">Threat. Hunting the gosling, and maybe the Moon Goose, before the full moon.</span></div>
 </article>
 
     <article class="sheet" id="nita">
       <h2>Nita Shroomwald</h2>
-      <p class="summary">Level 1 Fungril Wanderborne Sorcerer (Primal Origin). A small, mossy, Firbolg-looking mushroom hermit. End of Gala night: champions, Brick exposed..</p>
+      <p class="summary">Level 1 Fungril Wanderborne Sorcerer (Primal Origin). A small, mossy, Firbolg-looking mushroom hermit. Monday after the Gala.</p>
 
       <dl class="props">
         <div><dt>Height / Weight</dt><dd>4 ft 6 in, 65 lb</dd></div>
@@ -411,9 +432,9 @@
       </dl>
       <img class="portrait" src="portraits/nita.jpg" alt="Nita Shroomwald in a violet Gala gown, lace veil, and feathered masquerade mask" width="864" height="1152">
       <h3>Current status</h3>
-      <p class="status-text">The crew won first place at the Grand Goose Gala with the Moon Goose (Entrant #7, 'Troupe von Hopsworth'), earning the Golden Gander Trophy (Jiggy carries it), 300 gold split 100 each, and the title 'Finest Fowl of Puddlewick' for a year. The crew's names are officially cleared and the wanted posters were withdrawn. Duchess, Chef Gaston's prize cat, has adopted her. The real Fluffington letter is now held by Mayor Pemberton Puddle as evidence. Madame Velvetine Plume has the Squawking Sapphire at the Gilded Gander Inn and has summoned the crew before midnight. The Moon Goose is perched on the fish market roof.</p>
+      <p class="status-text">Monday after the Gala. The crew is still Finest Fowl of Puddlewick, and the Golden Gander Trophy is on loan for one week to the Brag Shelf at the Tipsy Gosling. The crew's names are officially cleared and the wanted posters were withdrawn. Duchess now officially belongs to Nita. The real Fluffington letter is now held by Mayor Pemberton Puddle as evidence.</p>
       <div class="metrics">
-        <div class="metric hope"><span class="value">4</span><span class="label">Hope</span><span class="detail">of 6</span></div>
+        <div class="metric hope"><span class="value">5</span><span class="label">Hope</span><span class="detail">of 6</span></div>
         <div class="metric ok"><span class="value">0 / 6</span><span class="label">Stress marked</span></div>
         <div class="metric ok"><span class="value">0 / 6</span><span class="label">HP marked</span></div>
         <div class="metric"><span class="value">11</span><span class="label">Evasion</span></div>
@@ -421,7 +442,7 @@
 
       <h3>Awards</h3>
       <div class="item"><span class="title">First place, Grand Goose Gala</span><span class="detail">Entrant #7, Troupe von Hopsworth, with the Moon Goose.</span></div>
-      <div class="item"><span class="title">Golden Gander Trophy</span><span class="detail">Carried by Jiggy.</span></div>
+      <div class="item"><span class="title">Golden Gander Trophy</span><span class="detail">On loan for one week to the Brag Shelf at the Tipsy Gosling.</span></div>
       <div class="item"><span class="title">300 gold</span><span class="detail">Split 100 each, already included in gold totals.</span></div>
       <div class="item"><span class="title">Finest Fowl of Puddlewick</span><span class="detail">Title for a year.</span></div>
       <div class="item"><span class="title">Names cleared</span><span class="detail">The wanted posters were withdrawn.</span></div>
@@ -467,29 +488,38 @@
 
       <h3>Gear</h3>
       <div class="item"><span class="title">Whispering orb</span><span class="detail">Class item that murmurs vague advice.</span></div>
-      <div class="item"><span class="title">Crocheted mushroom purse</span><span class="detail">Her Nomadic Pack, used this session. It holds Brick's bribe ledger, the unprinted poster sketches, and the 'Tiny did it' forgery.</span></div>
+      <div class="item"><span class="title">Crocheted mushroom purse</span><span class="detail">Her Nomadic Pack, used this session. It holds Brick's bribe ledger, the unprinted poster sketches, the 'Tiny did it' forgery, the gosling sketch labeled "the frog has it", the Velvet Hook manifest, the soggy half-letter signed P, and Duchess's bill of sale.</span></div>
       <div class="item"><span class="title">Torch, 50 feet of rope, basic supplies</span></div>
-      <div class="item"><span class="title">178 gold</span><span class="detail">Includes 100 gold from the Gala prize, split from 300.</span></div>
+      <div class="item"><span class="title">162 gold</span></div>
       <div class="item"><span class="title">Bakery contract</span><span class="detail">20 weeks of one loaf a week for the pigeons, signed with baker Bertha Crumbsworth. 18 gold paid up front by Giganté, delivery fee waived, free crusts every week. Active.</span></div>
       <div class="item"><span class="title">Minor Stamina Potion</span><span class="detail">Unused.</span></div>
       <div class="item"><span class="title">Violet gown and feathered mask</span><span class="detail">A violet silk gown with a lace veil over her cap and satin gloves, and a violet feathered masquerade mask.</span></div>
-      <div class="item"><span class="title">Duchess</span><span class="detail">Chef Gaston's prize cat, who has adopted her. Dyed lilac with a gold-tipped tail (the dye runs in rain). She wears a jeweled collar, a neck ruff, and a domino mask.</span></div>
+      <div class="item"><span class="title">Duchess</span><span class="detail">Chef Gaston's prize cat. Now officially Nita's, with a bill of sale. Dyed lilac with a gold-tipped tail (the dye runs in rain). She wears a jeweled collar, a neck ruff, and a domino mask. Diet: poached salmon only, plus cream on Tuesdays.</span></div>
+      <div class="item"><span class="title">Duchess's velvet cushion</span></div>
     
       <h3>Allies and notes</h3>
       <div class="item"><span class="title">Miss Quillby Inkwhistle</span><span class="detail">Ally and witness.</span></div>
-      <div class="item"><span class="title">Acting Sergeant Mudge</span></div>
+      <div class="item"><span class="title">Acting Sergeant Mudge</span><span class="detail">Ally. Keeps the notice board at the Market Square watchhouse.</span></div>
       <div class="item"><span class="title">Ruffleton</span><span class="detail">Ally. Lady Fluffington owes him about 200 gold.</span></div>
       <div class="item"><span class="title">Gus and Pip</span><span class="detail">Safe at the shack under the fish market.</span></div>
       <div class="item"><span class="title">Mayor Pemberton Puddle</span></div>
-      <div class="item"><span class="title">Sergeant Brick</span><span class="detail">Disgraced, fled toward the canal wearing Lady Fluffington's clockwork tracker beetle, vowing revenge.</span></div>
+      <div class="item"><span class="title">Sergeant Brick</span><span class="detail">Disgraced, fled toward the canal wearing Lady Fluffington's clockwork tracker beetle, vowing revenge. WANTED ALIVE ONLY, 50 gold for information, by order of Mayor Puddle.</span></div>
       <div class="item"><span class="title">Lady Fluffington</span><span class="detail">Under house arrest at Fluffington Manor. She knows Big Gary is the crew's pigeon.</span></div>
-      <div class="item"><span class="title">Madame Velvetine Plume</span><span class="detail">Has the Squawking Sapphire at the Gilded Gander Inn and has summoned the crew before midnight.</span></div>
-      <div class="item"><span class="title">The Moon Goose</span><span class="detail">Perched on the fish market roof.</span></div>
+      <div class="item"><span class="title">Madame Velvetine Plume</span><span class="detail">Has the Squawking Sapphire at the Gilded Gander Inn. The sapphire summons was missed, and she's still expecting the crew.</span></div>
+      <div class="item"><span class="title">The Moon Goose</span><span class="detail">Perched on the fish market roof. Hates the Velvet Hook ("Hook-men").</span></div>
+      <div class="item"><span class="title">Chef Gaston</span><span class="detail">Grudgingly fond of the crew, but vows to cook any pigeon, and he suspects Big Gary.</span></div>
+      <div class="item"><span class="title">Bertha Crumbsworth</span><span class="detail">Devoted to the crew.</span></div>
+      <div class="item"><span class="title">Sir Reginald Bandit-Mask and the raccoons</span><span class="detail">Allies. They guard Bertha's wagon in exchange for crusts left at the Haybottom milestone.</span></div>
+      <div class="item"><span class="title">Mabel "Mum" Wetherbee</span><span class="detail">Fiercely fond. Owner of the Tipsy Gosling.</span></div>
+      <div class="item"><span class="title">Lockkeeper Wendell</span><span class="detail">Hopeful, and the crew's employer on the canal job.</span></div>
+      <div class="item"><span class="title">Dot and Dulcie</span><span class="detail">Miffed with Nita. They wrote the original verse of "The Ballad of the Finest Fowl".</span></div>
+      <div class="item"><span class="title">The hooded stranger</span><span class="detail">Threat. Fled Room 3 through the trapdoor after paying in Saltbill silver. A messenger gull escaped, so the stranger knows the room was searched.</span></div>
+      <div class="item"><span class="title">The Velvet Hook</span><span class="detail">Threat. Hunting the gosling, and maybe the Moon Goose, before the full moon.</span></div>
 </article>
 
     <article class="sheet" id="gigante">
       <h2>Giganté Rana</h2>
-      <p class="summary">Level 1 Ribbet Underborne Druid (Warden of the Elements). A towering 4-foot frog, enormous for his kind. Also called Jiggy; at the Gala, Baron von Hopsworth. End of Gala night: champions, Brick exposed..</p>
+      <p class="summary">Level 1 Ribbet Underborne Druid (Warden of the Elements). A towering 4-foot frog, enormous for his kind. Also called Jiggy; at the Gala, Baron von Hopsworth. Monday after the Gala.</p>
 
       <dl class="props">
         <div><dt>Height / Weight</dt><dd>4 ft 0 in, 130 lb</dd></div>
@@ -497,9 +527,9 @@
       </dl>
       <img class="portrait" src="portraits/jiggy.jpg" alt="Giganté Rana as Baron von Hopsworth, in an emerald coat and a full goose-head mask" width="864" height="1152">
       <h3>Current status</h3>
-      <p class="status-text">The crew won first place at the Grand Goose Gala with the Moon Goose (Entrant #7, 'Troupe von Hopsworth'), earning the Golden Gander Trophy (Jiggy carries it), 300 gold split 100 each, and the title 'Finest Fowl of Puddlewick' for a year. The crew's names are officially cleared and the wanted posters were withdrawn. Also called Jiggy, he went as Baron von Hopsworth and carries the trophy. The moon gosling, sheep-sized and glowing, calls him 'Mama' and is with him on a ribbon leash. He owes Big Gary two extra loaves. Bertha's 20-week pigeon bread contract is active. Madame Velvetine Plume has the Squawking Sapphire at the Gilded Gander Inn and has summoned the crew before midnight. The Moon Goose is perched on the fish market roof.</p>
+      <p class="status-text">Monday after the Gala. The crew is still Finest Fowl of Puddlewick, and the Golden Gander Trophy is on loan for one week to the Brag Shelf at the Tipsy Gosling. The crew's names are officially cleared and the wanted posters were withdrawn. Also called Jiggy, he went as Baron von Hopsworth. The moon gosling, sheep-sized and glowing, calls him 'Mama' and is with him on a ribbon leash. Bertha's two extra loaves paid off his two-loaf debt to Big Gary. Bertha's 20-week pigeon bread contract is active.</p>
       <div class="metrics">
-        <div class="metric hope"><span class="value">5</span><span class="label">Hope</span><span class="detail">of 6</span></div>
+        <div class="metric hope"><span class="value">6</span><span class="label">Hope</span><span class="detail">of 6</span></div>
         <div class="metric ok"><span class="value">0 / 6</span><span class="label">Stress marked</span></div>
         <div class="metric ok"><span class="value">0 / 6</span><span class="label">HP marked</span></div>
         <div class="metric"><span class="value">10</span><span class="label">Evasion</span></div>
@@ -507,7 +537,7 @@
 
       <h3>Awards</h3>
       <div class="item"><span class="title">First place, Grand Goose Gala</span><span class="detail">Entrant #7, Troupe von Hopsworth, with the Moon Goose.</span></div>
-      <div class="item"><span class="title">Golden Gander Trophy</span><span class="detail">Carried by Jiggy.</span></div>
+      <div class="item"><span class="title">Golden Gander Trophy</span><span class="detail">On loan for one week to the Brag Shelf at the Tipsy Gosling.</span></div>
       <div class="item"><span class="title">300 gold</span><span class="detail">Split 100 each, already included in gold totals.</span></div>
       <div class="item"><span class="title">Finest Fowl of Puddlewick</span><span class="detail">Title for a year.</span></div>
       <div class="item"><span class="title">Names cleared</span><span class="detail">The wanted posters were withdrawn.</span></div>
@@ -554,28 +584,87 @@
       <div class="item"><span class="title">Watchman's whistle, snatched from Bartholomew mid-puff</span></div>
       <div class="item"><span class="title">Small bag of rocks and bones</span><span class="detail">Class item.</span></div>
       <div class="item"><span class="title">Torch, 50 feet of rope, basic supplies</span></div>
-      <div class="item"><span class="title">151 gold</span><span class="detail">Includes 100 gold from the Gala prize, split from 300.</span></div>
+      <div class="item"><span class="title">135 gold</span></div>
       <div class="item"><span class="title">Minor Health Potion</span><span class="detail">Unused.</span></div>
       <div class="item"><span class="title">Emerald coat and goose-head mask</span><span class="detail">Gala dress as Baron von Hopsworth: an emerald velvet frock coat, lace cravat, and lily-pad tricorn, with a full goose-head mask.</span></div>
-      <div class="item"><span class="title">Golden Gander Trophy</span><span class="detail">First prize from the Grand Goose Gala. Jiggy carries it.</span></div>
+      <div class="item"><span class="title">Golden Gander Trophy</span><span class="detail">First prize from the Grand Goose Gala. On loan for one week to the Brag Shelf at the Tipsy Gosling.</span></div>
       <div class="item"><span class="title">Moon gosling</span><span class="detail">Sheep-sized, glowing, calls him 'Mama', on a ribbon leash.</span></div>
-      <div class="item"><span class="title">Owes Big Gary two extra loaves</span></div>
+      <div class="item"><span class="title">Half pot of moon-lure paint</span><span class="detail">Shows the Honkeel was lured on purpose.</span></div>
       <div class="item"><span class="title">Bertha's 20-week pigeon bread contract</span><span class="detail">Active. 18 gold paid up front by Giganté, delivery fee waived, free crusts every week.</span></div>
     
       <h3>Allies and notes</h3>
       <div class="item"><span class="title">Miss Quillby Inkwhistle</span><span class="detail">Ally and witness.</span></div>
-      <div class="item"><span class="title">Acting Sergeant Mudge</span></div>
+      <div class="item"><span class="title">Acting Sergeant Mudge</span><span class="detail">Ally. Keeps the notice board at the Market Square watchhouse.</span></div>
       <div class="item"><span class="title">Ruffleton</span><span class="detail">Ally. Lady Fluffington owes him about 200 gold.</span></div>
       <div class="item"><span class="title">Gus and Pip</span><span class="detail">Safe at the shack under the fish market.</span></div>
       <div class="item"><span class="title">Mayor Pemberton Puddle</span></div>
-      <div class="item"><span class="title">Sergeant Brick</span><span class="detail">Disgraced, fled toward the canal wearing Lady Fluffington's clockwork tracker beetle, vowing revenge.</span></div>
+      <div class="item"><span class="title">Sergeant Brick</span><span class="detail">Disgraced, fled toward the canal wearing Lady Fluffington's clockwork tracker beetle, vowing revenge. WANTED ALIVE ONLY, 50 gold for information, by order of Mayor Puddle.</span></div>
       <div class="item"><span class="title">Lady Fluffington</span><span class="detail">Under house arrest at Fluffington Manor. She knows Big Gary is the crew's pigeon.</span></div>
-      <div class="item"><span class="title">Madame Velvetine Plume</span><span class="detail">Has the Squawking Sapphire at the Gilded Gander Inn and has summoned the crew before midnight.</span></div>
-      <div class="item"><span class="title">The Moon Goose</span><span class="detail">Perched on the fish market roof.</span></div>
+      <div class="item"><span class="title">Madame Velvetine Plume</span><span class="detail">Has the Squawking Sapphire at the Gilded Gander Inn. The sapphire summons was missed, and she's still expecting the crew.</span></div>
+      <div class="item"><span class="title">The Moon Goose</span><span class="detail">Perched on the fish market roof. Hates the Velvet Hook ("Hook-men").</span></div>
+      <div class="item"><span class="title">Chef Gaston</span><span class="detail">Grudgingly fond of the crew, but vows to cook any pigeon, and he suspects Big Gary.</span></div>
+      <div class="item"><span class="title">Bertha Crumbsworth</span><span class="detail">Devoted to the crew.</span></div>
+      <div class="item"><span class="title">Sir Reginald Bandit-Mask and the raccoons</span><span class="detail">Allies. They guard Bertha's wagon in exchange for crusts left at the Haybottom milestone.</span></div>
+      <div class="item"><span class="title">Mabel "Mum" Wetherbee</span><span class="detail">Fiercely fond. Owner of the Tipsy Gosling.</span></div>
+      <div class="item"><span class="title">Lockkeeper Wendell</span><span class="detail">Hopeful, and the crew's employer on the canal job.</span></div>
+      <div class="item"><span class="title">Dot and Dulcie</span><span class="detail">Miffed with Nita. They wrote the original verse of "The Ballad of the Finest Fowl".</span></div>
+      <div class="item"><span class="title">The hooded stranger</span><span class="detail">Threat. Fled Room 3 through the trapdoor after paying in Saltbill silver. A messenger gull escaped, so the stranger knows the room was searched.</span></div>
+      <div class="item"><span class="title">The Velvet Hook</span><span class="detail">Threat. Hunting the gosling, and maybe the Moon Goose, before the full moon.</span></div>
 </article>
 
+    <section class="sheet" id="log">
+      <h2>Monday after the Gala</h2>
+      <div class="item"><span class="title">Duchess</span><span class="detail">The crew bought her from Chef Gaston for 90 gold (30 each), and Gaston kept his reward. Duchess now officially belongs to Nita, with a bill of sale, a velvet cushion, and a diet of poached salmon only, plus cream on Tuesdays. Gaston is grudgingly fond of the crew but vows to cook any pigeon, and he suspects Big Gary.</span></div>
+      <div class="item"><span class="title">Bertha's raccoons</span><span class="detail">Solved. Raccoon leader Sir Reginald Bandit-Mask and his family are now allies who guard the wagon in exchange for crusts left at the Haybottom milestone. The crew got a 15-gold reward (5 each). Bertha's two extra loaves paid off Jiggy's two-loaf debt to Big Gary. Courier deal: the crew runs Bertha's wagon to Haybottom at dawn on Tuesdays and Fridays, carrying bread, pies, and sealed letters (and must not read them), for 6 gold per run (2 each) plus free crusts. Bertha is devoted to the crew.</span></div>
+      <div class="item"><span class="title">Tipsy Gosling</span><span class="detail">A swaying barge moored on the canal by the fish market, owned by Mabel "Mum" Wetherbee, a half-giant ex-lockkeeper who settles fights with a ladle. Regulars are Lockkeeper Wendell, Mudge, fisherwives Dot and Dulcie, and sailor Tobias Pike. The crew drinks free and has Room 4 for the week the trophy is displayed. Nita rewrote "The Ballad of the Finest Fowl" and got 12 gold in tips (4 each). Dot and Dulcie wrote the original verse and are now miffed at Nita.</span></div>
+      <div class="item"><span class="title">Wendell's canal job</span><span class="detail">50 gold total, with 15 paid up front (5 each) and 35 on completion. The creature in the locks is a Gullspray Honkeel, a young, homesick sea serpent that followed the Moon Goose's glow and is tangled under the lower lock gate. The deadline is dawn Tuesday, when a Brassgate trade convoy arrives, and that clashes with Bertha's first run. The town is spooked by sea-monster rumors. A Saltbill silver coin was jammed in the lock gears, so the jam is likely sabotage.</span></div>
+      <div class="item"><span class="title">Room 3 investigation</span><span class="detail">The hooded stranger who paid in Saltbill silver fled through the trapdoor. Clues found: a sketch of the gosling and Jiggy labeled "the frog has it"; a Saltbill manifest with a fishhook stamp (the Velvet Hook) for an iron-banded live-cargo crate leaving at the next full moon; a soggy half-letter reading "deliver the moon chick to the Velvet Hook at Saltbill before the full moon... The goose too, if you can manage it. —P" (the P is smudged and ambiguous); and a half pot of moon-lure paint showing the Honkeel was lured on purpose. A messenger gull escaped, so the stranger knows the room was searched. Mum charged Baloney 5 gold for dyed sheets.</span></div>
+      <div class="item"><span class="title">Moon Goose council</span><span class="detail">The Moon Goose hates the Velvet Hook ("Hook-men"). There are 9 nights until the full moon and the Silver Stair. To learn to fly before the Stair opens, the gosling needs (1) Silver Reeds from the Soggy Moors, which glow at night and are guarded by "things that squelch"; (2) a leap from somewhere high with Jiggy beside it; and (3) to hear the Moon Song on its first moonlit flight (Nita can mimic it). If it fails, the Stair closes for a year.</span></div>
+    </section>
+
+    <section class="sheet" id="quests">
+      <h2>Active quest threads</h2>
+      <div class="item"><span class="title">Plume's sapphire summons</span><span class="detail">Missed, and she's still expecting the crew at the Gilded Gander.</span></div>
+      <div class="item"><span class="title">Ruffleton's debt</span><span class="detail">Collect Lady Fluffington's roughly 200-gold debt for Ruffleton (25% fee, about 50 gold).</span></div>
+      <div class="item"><span class="title">Brick</span><span class="detail">WANTED ALIVE ONLY, 50 gold for information, by order of Mayor Puddle.</span></div>
+      <div class="item"><span class="title">Free the Honkeel</span><span class="detail">By dawn Tuesday. 35 gold left to collect.</span></div>
+      <div class="item"><span class="title">The Velvet Hook</span><span class="detail">Hunting the gosling, and maybe the Moon Goose, before the full moon.</span></div>
+      <div class="item"><span class="title">The gosling and the Silver Stair</span><span class="detail">9 nights until the full moon. Needs (1) Silver Reeds from the Soggy Moors, which glow at night and are guarded by "things that squelch"; (2) a leap from somewhere high with Jiggy beside it; and (3) to hear the Moon Song on its first moonlit flight (Nita can mimic it). If it fails, the Stair closes for a year. Anonymous flyer: "only those who fly may climb."</span></div>
+      <div class="item"><span class="title">Friday noon auction</span><span class="detail">Brick's confiscated goods, plus refund couriers at 1 gold per delivery.</span></div>
+      <div class="item"><span class="title">Bertha's courier runs</span><span class="detail">Tuesdays and Fridays, at dawn, to Haybottom.</span></div>
+    </section>
+
+    <section class="sheet" id="notice">
+      <h2>Notice board</h2>
+      <p class="status-text">Market Square watchhouse, kept by Mudge.</p>
+      <div class="item"><span class="title">Brick wanted</span></div>
+      <div class="item"><span class="title">Plume's lavender card</span></div>
+      <div class="item"><span class="title">Ruffleton's 25% debt collection</span></div>
+      <div class="item"><span class="title">Gaston's poster</span><span class="detail">Marked FOUND, plus the pigeon-soup warning.</span></div>
+      <div class="item"><span class="title">Friday auction and refund couriers</span></div>
+      <div class="item"><span class="title">Wendell's canal job</span><span class="detail">Now 50 gold, taken.</span></div>
+      <div class="item"><span class="title">Bertha's courier job</span><span class="detail">Taken.</span></div>
+      <div class="item"><span class="title">The Silver Stair flyer</span></div>
+    </section>
+
+    <section class="sheet" id="places">
+      <h2>Places and world</h2>
+      <h3>Region</h3>
+      <p class="status-text">GM-invented background.</p>
+      <div class="item"><span class="title">Muddle River</span><span class="detail">From the Beakspine Peaks (north) to the Gullspray Coast and the port of Saltbill (south).</span></div>
+      <div class="item"><span class="title">Whisperwillow Wood and the Soggy Moors</span><span class="detail">West.</span></div>
+      <div class="item"><span class="title">Brassgate</span><span class="detail">Walled trade city, northeast.</span></div>
+      <div class="item"><span class="title">Haybottom</span><span class="detail">Farm village, east.</span></div>
+      <div class="item"><span class="title">Old Crookspire Hill</span><span class="detail">Just north of town.</span></div>
+      <img class="map" src="maps/region.jpg" alt="Region map of the Muddle River, Beakspine Peaks, Gullspray Coast, Saltbill, Whisperwillow Wood, Soggy Moors, Brassgate, and Haybottom" width="1280" height="720">
+      <h3>Puddlewick</h3>
+      <div class="item"><span class="title">Known town sites</span><span class="detail">Honkworth Hall, Fluffington Manor, the Gilded Gander, Chef Gaston's Kitchen, Bertha's Bakery, Ruffleton's House of Frills, the Glittering Gullet, the fish market and Gus's shack, the Tipsy Gosling, the Market Square watchhouse, and the canal and locks.</span></div>
+      <img class="map" src="maps/puddlewick-town.jpg" alt="Town map of Puddlewick showing known sites, the canal, and the fish market" width="1152" height="864">
+    </section>
+
+
     <footer>
-      The Puddlewick Crew. End of Gala night: champions, Brick exposed.. Read-only character sheets.
+      The Puddlewick Crew. Monday after the Gala. Read-only character sheets.
     </footer>
   </main>
 </body>
